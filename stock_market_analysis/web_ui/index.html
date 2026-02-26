@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTON - Stock Market Analysis & Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="brown_white_theme.css">
+    <link rel="stylesheet" href="multi_theme.css">
+    <link rel="stylesheet" href="intelligence_styles.css">
+    <link rel="stylesheet" href="admin_styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Top Ticker Tape -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="marketTicker">
+            <!-- Ticker items will be loaded dynamically -->
+        </div>
+        <div class="market-status-box" id="marketStatusBox">
+            <span class="status-indicator live"></span>
+            <span id="marketLiveTime">00:00:00 AM</span>
+            <span class="market-label">GLOBAL MARKET</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/logo_transparent.png" alt="Proton Logo" class="nav-logo">
+                <span class="logo-text">PROTON</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#analysis" class="nav-link">Analysis</a>
+                <a href="#compare" class="nav-link">Compare</a>
+                <a href="admin.html" class="nav-link" id="adminNavLink">Admin Dashboard</a>
+            </div>
+            <div class="nav-actions">
+                <div class="server-status" id="serverStatus" title="Server Connection Status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking...</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn" onclick="toggleLoginModal()">
+                    <i class="fas fa-user-shield"></i> <span id="loginBtnText">Login</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Theme Selector -->
+    <div class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleThemeSelector()">
+        <i class="fas fa-palette"></i>
+    </div>
+
+    <div class="theme-selector" id="themeSelector" style="display: none;">
+        <h4>🎨 Choose Theme</h4>
+        <div class="theme-options">
+            <div class="theme-option" onclick="changeTheme('brown-white')" data-theme="brown-white">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #8D6E63;"></div>
+                    <div class="theme-color" style="background: #FFFFFF;"></div>
+                    <div class="theme-color" style="background: #CD7F32;"></div>
+                </div>
+                <span class="theme-name">Brown & White</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('luxury-gold')" data-theme="luxury-gold">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #FFD700;"></div>
+                    <div class="theme-color" style="background: #FFA500;"></div>
+                    <div class="theme-color" style="background: #FF8C00;"></div>
+                </div>
+                <span class="theme-name">Luxury Gold</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('ocean-blue')" data-theme="ocean-blue">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #00D4FF;"></div>
+                    <div class="theme-color" style="background: #0099CC;"></div>
+                    <div class="theme-color" style="background: #006699;"></div>
+                </div>
+                <span class="theme-name">Ocean Blue</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('sunset-orange')" data-theme="sunset-orange">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #FF6B6B;"></div>
+                    <div class="theme-color" style="background: #FFE66D;"></div>
+                    <div class="theme-color" style="background: #FFA500;"></div>
+                </div>
+                <span class="theme-name">Sunset Orange</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('forest-green')" data-theme="forest-green">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #00C853;"></div>
+                    <div class="theme-color" style="background: #00A843;"></div>
+                    <div class="theme-color" style="background: #008833;"></div>
+                </div>
+                <span class="theme-name">Forest Green</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('royal-purple')" data-theme="royal-purple">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #9C27B0;"></div>
+                    <div class="theme-color" style="background: #7B1FA2;"></div>
+                    <div class="theme-color" style="background: #E040FB;"></div>
+                </div>
+                <span class="theme-name">Royal Purple</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('pink-rose')" data-theme="pink-rose">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #FF4081;"></div>
+                    <div class="theme-color" style="background: #F50057;"></div>
+                    <div class="theme-color" style="background: #FF80AB;"></div>
+                </div>
+                <span class="theme-name">Pink Rose</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('cyber-neon')" data-theme="cyber-neon">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #00FFFF;"></div>
+                    <div class="theme-color" style="background: #FF00FF;"></div>
+                    <div class="theme-color" style="background: #00FF00;"></div>
+                </div>
+                <span class="theme-name">Cyber Neon</span>
+            </div>
+
+            <div class="theme-option" onclick="changeTheme('midnight-dark')" data-theme="midnight-dark">
+                <div class="theme-color-preview">
+                    <div class="theme-color" style="background: #1E88E5;"></div>
+                    <div class="theme-color" style="background: #1565C0;"></div>
+                    <div class="theme-color" style="background: #42A5F5;"></div>
+                </div>
+                <span class="theme-name">Midnight Dark</span>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="gradient-text">PROTON</span>
+                    <br>Stock Market Analysis
+                    <br>Made Simple & Powerful
+                </h1>
+                <p class="hero-subtitle">
+                    Analyze stocks with advanced technical indicators, ML predictions,
+                    and automated investment insights - all in one place.
+                </p>
+                <div class="hero-features">
+                    <div class="feature-badge">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Powered</span>
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>5+ Indicators</span>
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-bullseye"></i>
+                        <span>90%+ Accuracy</span>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="scrollToAnalysis()">
+                    <span>Start Analysis</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="chart-preview">
+                    <canvas id="heroChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Market Hub -->
+    <section id="featured" class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-layer-group"></i> Market Pulse Hub</h2>
+                <p class="section-subtitle">Real-time status of top-tier indices and global giants</p>
+            </div>
+            <div class="featured-grid" id="featuredStocksContainer">
+                <div class="loading-placeholder">Syncing with global markets...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Stock Analysis Dashboard -->
+    <section id="stockDashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-th-list"></i> Comprehensive Stock Analysis Dashboard</h2>
+                <p class="section-subtitle">Real-time detailed metrics of all tracked shares</p>
+            </div>
+            <div class="glass-card full-width">
+                <div class="dashboard-table-wrap">
+                    <table class="dashboard-table" id="stockDashboardTable">
+                        <thead>
+                            <tr>
+                                <th>Share Name</th>
+                                <th>Live Price</th>
+                                <th>Original (Open)</th>
+                                <th>Prev Close</th>
+                                <th>Day High/Low</th>
+                                <th>Change %</th>
+                                <th>Market Cap</th>
+                                <th>PE Ratio</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockDashboardBody">
+                            <tr>
+                                <td colspan="9" class="text-center">Loading comprehensive market data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analysis Section -->
+    <section id="analysis" class="analysis-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Stock Analysis Dashboard</h2>
+                <p class="section-subtitle">Enter stock details to get comprehensive analysis</p>
+            </div>
+
+            <!-- Input Form -->
+            <div class="analysis-form">
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="stockSymbol">
+                            <i class="fas fa-search"></i>
+                            Stock Symbol
+                        </label>
+                        <input type="text" id="stockSymbol" placeholder="e.g., AAPL, TCS.NS, RELIANCE.NS"
+                            class="form-input">
+                        <div class="quick-picks">
+                            <span class="quick-pick-label">Quick picks:</span>
+                            <button class="quick-pick-btn" onclick="setStock('ACN')">Accenture</button>
+                            <button class="quick-pick-btn" onclick="setStock('HCLTECH.NS')">HCL Tech</button>
+                            <button class="quick-pick-btn" onclick="setStock('INFY.NS')">Infosys</button>
+                            <button class="quick-pick-btn" onclick="setStock('RELIANCE.NS')">Reliance</button>
+                            <button class="quick-pick-btn" onclick="setStock('WIPRO.NS')">Wipro</button>
+                            <button class="quick-pick-btn" onclick="setStock('GOOGL')">Google</button>
+                            <button class="quick-pick-btn" onclick="setStock('^NSEI')">NIFTY 50</button>
+                        </div>
+                        <div class="recent-searches-container" id="recentSearchesContainer">
+                            <!-- Recent searches will appear here -->
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-list"></i>
+                                Watchlist
+                            </label>
+                            <div class="watchlist-container" id="watchlistContainer">
+                                <!-- Watchlist items will appear here -->
+                                <p class="empty-msg">Watchlist is empty</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">
+                                <i class="fas fa-calendar-alt"></i>
+                                Start Date
+                            </label>
+                            <input type="date" id="startDate" class="form-input" value="2023-01-01">
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">
+                                <i class="fas fa-calendar-check"></i>
+                                End Date
+                            </label>
+                            <input type="date" id="endDate" class="form-input" value="2024-01-01">
+                        </div>
+                    </div>
+
+                    <button class="analyze-button" onclick="analyzeStock()">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analyze Stock</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">Analyzing stock data...</p>
+                <div class="loading-steps">
+                    <div class="loading-step active">
+                        <i class="fas fa-download"></i>
+                        <span>Fetching data</span>
+                    </div>
+                    <div class="loading-step">
+                        <i class="fas fa-cogs"></i>
+                        <span>Processing</span>
+                    </div>
+                    <div class="loading-step">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Calculating indicators</span>
+                    </div>
+                    <div class="loading-step">
+                        <i class="fas fa-brain"></i>
+                        <span>ML Prediction</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Dashboard -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <!-- Stock Info Card -->
+                <div class="stock-info-card">
+                    <div class="stock-header">
+                        <div class="stock-title">
+                            <h3 id="stockName">Apple Inc.</h3>
+                            <span id="stockSymbolDisplay" class="stock-symbol">AAPL</span>
+                        </div>
+                        <div class="stock-price">
+                            <div class="live-badge">
+                                <span class="pulsating-dot"></span>
+                                LIVE
+                            </div>
+                            <span class="current-price" id="currentPrice">$185.50</span>
+                            <span class="price-change positive" id="priceChange">+15.5%</span>
+                        </div>
+                    </div>
+                    <div class="stock-meta">
+                        <div class="stock-visual-3d" id="stockVisual3D">
+                            <!-- Animated 3D Stock Icon will be here -->
+                            <div class="cube-container">
+                                <div class="cube">
+                                    <div class="face front"><i class="fas fa-chart-line"></i></div>
+                                    <div class="face back"><i class="fas fa-rocket"></i></div>
+                                    <div class="face right"><i class="fas fa-gem"></i></div>
+                                    <div class="face left"><i class="fas fa-microchip"></i></div>
+                                    <div class="face top"><i class="fas fa-brain"></i></div>
+                                    <div class="face bottom"><i class="fas fa-bolt"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Sector</span>
+                            <span class="meta-value" id="sector">Technology</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Original Price (Open)</span>
+                            <span class="meta-value" id="originalPrice">$0.00</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Prev Close</span>
+                            <span class="meta-value" id="prevClose">$0.00</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Market Cap</span>
+                            <span class="meta-value" id="marketCap">$2.8T</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">PE Ratio</span>
+                            <span class="meta-value" id="peRatio">28.4</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Forward PE</span>
+                            <span class="meta-value" id="forwardPE">26.1</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">EPS</span>
+                            <span class="meta-value" id="eps">6.15</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Div. Yield</span>
+                            <span class="meta-value" id="dividendYield">0.52%</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">52W Range</span>
+                            <span class="meta-value" id="fiftyTwoWeekRange">$124.17 - $199.62</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI PRO SIGNAL INSIGHT -->
+                <div class="glass-card full-width pro-ai-insight">
+                    <div class="ai-header">
+                        <div class="ai-title">
+                            <i class="fas fa-brain"></i>
+                            <h4>Pro Signal AI Insight</h4>
+                        </div>
+                        <div class="ai-status">
+                            <span class="pulsating-dot"></span>
+                            Live Engine
+                        </div>
+                    </div>
+                    <div class="ai-content">
+                        <p id="aiInsightText">Awaiting analysis parameters...</p>
+                    </div>
+                    <div class="ai-footer">
+                        <span class="ai-tag">ML-Powered</span>
+                        <span class="ai-tag">Sentiment Aware</span>
+                        <span class="ai-tag">Volume Validated</span>
+                    </div>
+                </div>
+
+                <!-- Market Momentum Explorer -->
+                <div class="glass-card full-width market-momentum">
+                    <div class="momentum-header">
+                        <h4><i class="fas fa-bolt"></i> Market Momentum Explorer</h4>
+                        <div class="neural-pulse-container">
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-ring"></div>
+                            <div class="pulse-ring"></div>
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="momentum-grid" id="momentumGrid">
+                        <!-- Dynamic Momentum Bars -->
+                    </div>
+                </div>
+
+                <!-- Intelligence Grid -->
+                <div class="intelligence-grid">
+                    <div class="intelligent-card news-card">
+                        <h4><i class="far fa-newspaper"></i> Market Intelligence</h4>
+                        <div id="stockNews" class="news-list">
+                            <!-- News items dynamic -->
+                        </div>
+                    </div>
+                    <div class="intelligent-card export-card">
+                        <h4><i class="fas fa-file-export"></i> Action Panel</h4>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="addToWatchlist()">
+                                <i class="fas fa-plus"></i> Add to Watchlist
+                            </button>
+                            <button class="action-btn secondary" onclick="exportAnalysis('pdf')">
+                                <i class="fas fa-file-pdf"></i> Export PDF
+                            </button>
+                            <button class="action-btn secondary" onclick="exportAnalysis('csv')">
+                                <i class="fas fa-file-csv"></i> Download CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Pulse Advanced Metrics -->
+                <div class="market-pulse-grid">
+                    <div class="pulse-card">
+                        <div class="pulse-header">
+                            <h4><i class="fas fa-heartbeat"></i> Fundamental Pulse</h4>
+                            <span class="pulse-tag">Live</span>
+                        </div>
+                        <div class="pulse-metrics">
+                            <div class="pulse-metric">
+                                <span>Dividend Yield</span>
+                                <strong id="divYieldPulse">0.52%</strong>
+                            </div>
+                            <div class="pulse-metric">
+                                <span>52W Range Status</span>
+                                <div class="range-progress-container">
+                                    <div class="range-marker low" id="rangeLow">$124</div>
+                                    <div class="range-bar">
+                                        <div class="range-fill" id="rangeFill" style="width: 75%"></div>
+                                    </div>
+                                    <div class="range-marker high" id="rangeHigh">$199</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pulse-card">
+                        <div class="pulse-header">
+                            <h4><i class="fas fa-brain"></i> Sentiment Analysis</h4>
+                            <span class="pulse-tag" style="background: var(--proton-success);">Bullish</span>
+                        </div>
+                        <div class="sentiment-meter">
+                            <div class="sentiment-marker needle" id="sentimentNeedle" style="left: 80%;"></div>
+                            <div class="sentiment-labels">
+                                <span>Fear</span>
+                                <span>Neutral</span>
+                                <span>Greed</span>
+                            </div>
+                        </div>
+                        <p class="sentiment-desc">Social sentiment and news headers suggest strong institutional
+                            accumulation.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Highest Price</span>
+                            <span class="stat-value" id="highPrice">$195.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Lowest Price</span>
+                            <span class="stat-value" id="lowPrice">$125.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Average Price</span>
+                            <span class="stat-value" id="avgPrice">$165.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Avg Volume</span>
+                            <span class="stat-value" id="avgVolume">50M</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card full-width">
+                        <div class="chart-header">
+                            <h4>Price History</h4>
+                            <div class="chart-controls">
+                                <button class="chart-btn active">1Y</button>
+                                <button class="chart-btn">6M</button>
+                                <button class="chart-btn">3M</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Technical Indicators</h4>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="indicatorsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h4>Volume Analysis</h4>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="volumeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Indicators -->
+                <div class="indicators-section">
+                    <h3 class="section-subtitle">Technical Indicators</h3>
+                    <div class="indicators-grid">
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">RSI (14)</span>
+                                <span class="indicator-value" id="rsiValue">58.5</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-fill" id="rsiFill" style="width: 58.5%"></div>
+                                <span class="indicator-mark oversold">30</span>
+                                <span class="indicator-mark overbought">70</span>
+                            </div>
+                            <span class="indicator-signal neutral" id="rsiSignal">Neutral</span>
+                        </div>
+
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">MACD</span>
+                                <span class="indicator-value" id="macdValue">2.45</span>
+                            </div>
+                            <div class="indicator-info">
+                                <div class="info-row">
+                                    <span>MACD Line:</span>
+                                    <span id="macdLine">2.45</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Signal Line:</span>
+                                    <span id="signalLine">1.85</span>
+                                </div>
+                            </div>
+                            <span class="indicator-signal bullish" id="macdSignal">Bullish</span>
+                        </div>
+
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Moving Averages</span>
+                            </div>
+                            <div class="indicator-info">
+                                <div class="info-row">
+                                    <span>SMA 20:</span>
+                                    <span id="sma20">$183.50</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>SMA 50:</span>
+                                    <span id="sma50">$178.20</span>
+                                </div>
+                                <div class="info-row">
+                                    <span>SMA 100:</span>
+                                    <span id="sma100">$170.80</span>
+                                </div>
+                            </div>
+                            <span class="indicator-signal bullish" id="maSignal">Uptrend</span>
+                        </div>
+
+                        <div class="indicator-card">
+                            <div class="indicator-header">
+                                <span class="indicator-name">Volatility</span>
+                                <span class="indicator-value" id="volatilityValue">1.8%</span>
+                            </div>
+                            <div class="volatility-meter">
+                                <div class="volatility-bar low"></div>
+                                <div class="volatility-bar moderate active"></div>
+                                <div class="volatility-bar high"></div>
+                            </div>
+                            <span class="indicator-signal moderate" id="volatilitySignal">Moderate Risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ML Prediction Section -->
+                <div class="prediction-section">
+                    <h3 class="section-subtitle">AI-Powered Price Prediction</h3>
+                    <div class="prediction-grid">
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <h4>Model Performance</h4>
+                            </div>
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Accuracy</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" id="accuracyBar" style="width: 94%"></div>
+                                    </div>
+                                    <span class="metric-value" id="accuracyValue">94.2%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">R² Score</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" id="r2Bar" style="width: 92%"></div>
+                                    </div>
+                                    <span class="metric-value" id="r2Value">0.92</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">RMSE</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" id="rmseBar" style="width: 85%"></div>
+                                    </div>
+                                    <span class="metric-value" id="rmseValue">4.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <h4>7-Day Forecast</h4>
+                            </div>
+                            <div class="forecast-list" id="forecastList">
+                                <!-- Forecast items will be added dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="prediction-card full-width">
+                            <div class="chart-container">
+                                <canvas id="predictionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Recommendation -->
+                <div class="recommendation-section">
+                    <h3 class="section-subtitle">Investment Recommendation</h3>
+                    <div class="recommendation-card">
+                        <div class="recommendation-header">
+                            <div class="recommendation-signal buy" id="recommendationSignal">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>BUY</span>
+                            </div>
+                            <div class="recommendation-score">
+                                <span class="score-label">Confidence Score</span>
+                                <span class="score-value" id="confidenceScore">85%</span>
+                            </div>
+                        </div>
+                        <div class="recommendation-body">
+                            <div class="recommendation-reason">
+                                <h5>Analysis Summary</h5>
+                                <p id="recommendationReason">
+                                    Multiple technical indicators suggest bullish momentum.
+                                    Price is above key moving averages, RSI is in neutral zone,
+                                    and MACD shows positive crossover.
+                                </p>
+                            </div>
+                            <div class="signals-breakdown">
+                                <div class="signal-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Buy Signals: <strong id="buySignals">3</strong></span>
+                                </div>
+                                <div class="signal-item">
+                                    <i class="fas fa-times-circle"></i>
+                                    <span>Sell Signals: <strong id="sellSignals">1</strong></span>
+                                </div>
+                                <div class="signal-item">
+                                    <i class="fas fa-minus-circle"></i>
+                                    <span>Neutral Signals: <strong id="neutralSignals">1</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recommendation-footer">
+                            <div class="risk-badge moderate">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Moderate Risk</span>
+                            </div>
+                            <div class="trend-badge uptrend">
+                                <i class="fas fa-arrow-trend-up"></i>
+                                <span>Uptrend</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compare Section -->
+    <section id="compare" class="compare-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Compare Stocks</h2>
+                <p class="section-subtitle">Compare two stocks side by side</p>
+            </div>
+
+            <div class="compare-form">
+                <div class="compare-inputs">
+                    <div class="form-group">
+                        <label>Stock 1</label>
+                        <input type="text" id="compareStock1" placeholder="e.g., AAPL" class="form-input">
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="form-group">
+                        <label>Stock 2</label>
+                        <input type="text" id="compareStock2" placeholder="e.g., GOOGL" class="form-input">
+                    </div>
+                </div>
+                <button class="analyze-button" onclick="compareStocks()">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Compare</span>
+                </button>
+            </div>
+
+            <div id="compareResults" class="compare-results" style="display: none;">
+                <!-- Comparison results will be shown here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About This Project</h2>
+                    <p>
+                        A comprehensive Stock Market Analysis and Prediction System built using Python,
+                        featuring advanced technical indicators, machine learning predictions, and
+                        automated investment insights.
+                    </p>
+                    <div class="tech-stack">
+                        <h4>Technologies Used</h4>
+                        <div class="tech-badges">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Pandas</span>
+                            <span class="tech-badge">NumPy</span>
+                            <span class="tech-badge">Scikit-learn</span>
+                            <span class="tech-badge">Matplotlib</span>
+                            <span class="tech-badge">yfinance</span>
+                        </div>
+                    </div>
+                    <div class="features-list">
+                        <h4>Key Features</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Real-time stock data fetching</li>
+                            <li><i class="fas fa-check"></i> 5+ Technical indicators</li>
+                            <li><i class="fas fa-check"></i> ML-based price predictions</li>
+                            <li><i class="fas fa-check"></i> Investment recommendations</li>
+                            <li><i class="fas fa-check"></i> Interactive visualizations</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <span class="stat-number">90%+</span>
+                        <span class="stat-text">Prediction Accuracy</span>
+                    </div>
+                    <div class="about-stat">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-text">Technical Indicators</span>
+                    </div>
+                    <div class="about-stat">
+                        <span class="stat-number">7</span>
+                        <span class="stat-text">Visualizations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <section id="admin" class="admin-section" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-tools"></i> PROTON Admin Dashboard</h2>
+                <p class="section-subtitle">Manage system data and stock inventory</p>
+            </div>
+
+            <div class="admin-grid">
+                <!-- Stock Inventory Manager -->
+                <div class="admin-card">
+                    <h3>Manage Quick-Pick Stocks</h3>
+                    <div class="admin-form-inline">
+                        <input type="text" id="newStockSymbol" placeholder="Symbol (e.g. MSFT)">
+                        <button class="action-btn" onclick="addQuickPick()"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quickPickTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- User Activity Intelligence -->
+                <div class="admin-card full-width">
+                    <div class="card-header-flex">
+                        <h3><i class="fas fa-history"></i> User Activity Intelligence</h3>
+                        <button class="action-btn secondary" onclick="refreshActivityLogs()">
+                            <i class="fas fa-sync-alt"></i> Refresh Logs
+                        </button>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User / Email</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityLogsBody">
+                                <!-- Dynamic logs will appear here -->
+                                <tr>
+                                    <td colspan="4" class="text-center">Loading authentication data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- User Manager -->
+                <div class="admin-card">
+                    <h3>User Access Management</h3>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Admin_Pro</td>
+                                    <td><span class="badge admin">Admin</span></td>
+                                    <td>Active</td>
+                                </tr>
+                                <tr>
+                                    <td>Guest_User</td>
+                                    <td><span class="badge user">User</span></td>
+                                    <td>Pending</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleLoginModal()">&times;</span>
+            <h3><i class="fas fa-lock"></i> Secure Admin Access</h3>
+            <p>Access level restricted to Proton Admin</p>
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" value="admin" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" value="admin123" class="form-input">
+                </div>
+                <button class="analyze-button" onclick="handleLogin()">Login to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PROTON</h4>
+                    <p>Advanced Stock Market Analysis & Prediction System</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#analysis">Analysis</a>
+                    <a href="#compare">Compare</a>
+                    <a href="#about">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Market Status</h4>
+                    <p>Global Market Data: <span class="text-white">Active</span></p>
+                    <p>AI Engine: <span class="text-white">Online</span></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                <p>&copy; 2026 PROTON AI. Built with ❤️ for Advanced Market Intelligence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- API Configuration -->
+    <script src="api-config.js"></script>
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

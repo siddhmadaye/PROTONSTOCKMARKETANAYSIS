@@ -1,0 +1,495 @@
+/* ===================================
+   PROTON - MULTI-THEME SYSTEM
+   Dynamic Theme Switcher with Animations
+   =================================== */
+
+/* Theme Variables Container */
+.theme-selector {
+    position: fixed;
+    top: 85px;
+    right: 20px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    z-index: 1001;
+    animation: slideInRight 0.5s ease-out;
+    max-height: 80vh;
+    overflow-y: auto;
+    width: 280px;
+}
+
+/* Custom Scrollbar for Theme Selector */
+.theme-selector::-webkit-scrollbar {
+    width: 5px;
+}
+
+.theme-selector::-webkit-scrollbar-thumb {
+    background: var(--proton-primary);
+    border-radius: 10px;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.theme-selector h4 {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.theme-option:hover {
+    transform: translateX(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.theme-option.active {
+    border-color: var(--proton-gold);
+    box-shadow: var(--glow-gold);
+}
+
+.theme-color-preview {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.theme-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: colorPulse 2s ease-in-out infinite;
+}
+
+@keyframes colorPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.theme-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    position: fixed;
+    top: 25px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1002;
+    transition: var(--transition);
+    animation: float 3s ease-in-out infinite;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1) rotate(180deg);
+    box-shadow: var(--glow-primary);
+}
+
+.theme-toggle-btn i {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+/* ===================================
+   THEME 1: LUXURY GOLD
+   =================================== */
+body[data-theme="luxury-gold"] {
+    --primary-color: #FFD700;
+    --secondary-color: #FFA500;
+    --accent-color: #FF8C00;
+    --bg-gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    --card-bg: rgba(255, 215, 0, 0.05);
+    --glow-color: rgba(255, 215, 0, 0.5);
+}
+
+body[data-theme="luxury-gold"] .logo,
+body[data-theme="luxury-gold"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+body[data-theme="luxury-gold"] .cta-button,
+body[data-theme="luxury-gold"] .analyze-button,
+body[data-theme="luxury-gold"] .recommendation-signal.buy {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    color: #000;
+}
+
+body[data-theme="luxury-gold"] .stat-icon,
+body[data-theme="luxury-gold"] .indicator-fill,
+body[data-theme="luxury-gold"] .feature-badge:hover {
+    background: var(--primary-color);
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+/* ===================================
+   THEME 2: OCEAN BLUE
+   =================================== */
+body[data-theme="ocean-blue"] {
+    --primary-color: #00D4FF;
+    --secondary-color: #0099CC;
+    --accent-color: #006699;
+    --bg-gradient: linear-gradient(135deg, #001F3F 0%, #003366 100%);
+    --card-bg: rgba(0, 212, 255, 0.05);
+    --glow-color: rgba(0, 212, 255, 0.5);
+}
+
+body[data-theme="ocean-blue"] .logo,
+body[data-theme="ocean-blue"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6));
+}
+
+body[data-theme="ocean-blue"] .cta-button,
+body[data-theme="ocean-blue"] .analyze-button,
+body[data-theme="ocean-blue"] .recommendation-signal.buy {
+    background: linear-gradient(135deg, #00D4FF 0%, #0099CC 100%);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+body[data-theme="ocean-blue"] .stat-icon,
+body[data-theme="ocean-blue"] .indicator-fill,
+body[data-theme="ocean-blue"] .feature-badge:hover {
+    background: var(--primary-color);
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+/* ===================================
+   THEME 3: SUNSET ORANGE
+   =================================== */
+body[data-theme="sunset-orange"] {
+    --primary-color: #FF6B6B;
+    --secondary-color: #FF8E53;
+    --accent-color: #FFA500;
+    --bg-gradient: linear-gradient(135deg, #1a0a0a 0%, #2a1a1a 100%);
+    --card-bg: rgba(255, 107, 107, 0.05);
+    --glow-color: rgba(255, 107, 107, 0.5);
+}
+
+body[data-theme="sunset-orange"] .logo,
+body[data-theme="sunset-orange"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.6));
+}
+
+body[data-theme="sunset-orange"] .cta-button,
+body[data-theme="sunset-orange"] .analyze-button,
+body[data-theme="sunset-orange"] .recommendation-signal.buy {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+    box-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+}
+
+body[data-theme="sunset-orange"] .stat-icon,
+body[data-theme="sunset-orange"] .indicator-fill,
+body[data-theme="sunset-orange"] .feature-badge:hover {
+    background: var(--primary-color);
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+/* ===================================
+   THEME 4: FOREST GREEN
+   =================================== */
+body[data-theme="forest-green"] {
+    --primary-color: #00C853;
+    --secondary-color: #00A843;
+    --accent-color: #008833;
+    --bg-gradient: linear-gradient(135deg, #0a1a0a 0%, #1a2a1a 100%);
+    --card-bg: rgba(0, 200, 83, 0.05);
+    --glow-color: rgba(0, 200, 83, 0.5);
+}
+
+body[data-theme="forest-green"] .logo,
+body[data-theme="forest-green"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(0, 200, 83, 0.6));
+}
+
+body[data-theme="forest-green"] .cta-button,
+body[data-theme="forest-green"] .analyze-button {
+    background: linear-gradient(135deg, #00C853 0%, #00A843 100%);
+    box-shadow: 0 0 30px rgba(0, 200, 83, 0.5);
+}
+
+/* ===================================
+   THEME 5: ROYAL PURPLE
+   =================================== */
+body[data-theme="royal-purple"] {
+    --primary-color: #9C27B0;
+    --secondary-color: #7B1FA2;
+    --accent-color: #6A1B9A;
+    --bg-gradient: linear-gradient(135deg, #1a0a1a 0%, #2a1a2a 100%);
+    --card-bg: rgba(156, 39, 176, 0.05);
+    --glow-color: rgba(156, 39, 176, 0.5);
+}
+
+body[data-theme="royal-purple"] .logo,
+body[data-theme="royal-purple"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(156, 39, 176, 0.6));
+}
+
+body[data-theme="royal-purple"] .cta-button,
+body[data-theme="royal-purple"] .analyze-button {
+    background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+    box-shadow: 0 0 30px rgba(156, 39, 176, 0.5);
+}
+
+/* ===================================
+   THEME 6: PINK ROSE
+   =================================== */
+body[data-theme="pink-rose"] {
+    --primary-color: #FF4081;
+    --secondary-color: #F50057;
+    --accent-color: #C51162;
+    --bg-gradient: linear-gradient(135deg, #1a0a14 0%, #2a1a24 100%);
+    --card-bg: rgba(255, 64, 129, 0.05);
+    --glow-color: rgba(255, 64, 129, 0.5);
+}
+
+body[data-theme="pink-rose"] .logo,
+body[data-theme="pink-rose"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(255, 64, 129, 0.6));
+}
+
+body[data-theme="pink-rose"] .cta-button,
+body[data-theme="pink-rose"] .analyze-button {
+    background: linear-gradient(135deg, #FF4081 0%, #F50057 100%);
+    box-shadow: 0 0 30px rgba(255, 64, 129, 0.5);
+}
+
+/* ===================================
+   THEME 7: CYBER NEON
+   =================================== */
+body[data-theme="cyber-neon"] {
+    --primary-color: #00FFFF;
+    --secondary-color: #FF00FF;
+    --accent-color: #00FF00;
+    --bg-gradient: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+    --card-bg: rgba(0, 255, 255, 0.05);
+    --glow-color: rgba(0, 255, 255, 0.5);
+}
+
+body[data-theme="cyber-neon"] .logo,
+body[data-theme="cyber-neon"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8));
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 40px rgba(255, 0, 255, 1));
+    }
+}
+
+body[data-theme="cyber-neon"] .cta-button,
+body[data-theme="cyber-neon"] .analyze-button,
+body[data-theme="cyber-neon"] .recommendation-signal.buy {
+    background: linear-gradient(135deg, #00FFFF 0%, #FF00FF 100%);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    animation: neonButtonPulse 2s ease-in-out infinite;
+}
+
+body[data-theme="cyber-neon"] .stat-icon,
+body[data-theme="cyber-neon"] .indicator-fill,
+body[data-theme="cyber-neon"] .feature-badge:hover {
+    background: var(--primary-color);
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+@keyframes neonButtonPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    }
+
+    50% {
+        box-shadow: 0 0 60px rgba(255, 0, 255, 1);
+    }
+}
+
+/* ===================================
+   THEME 8: MIDNIGHT DARK
+   =================================== */
+body[data-theme="midnight-dark"] {
+    --primary-color: #1E88E5;
+    --secondary-color: #1565C0;
+    --accent-color: #0D47A1;
+    --bg-gradient: linear-gradient(135deg, #000000 0%, #0a0a14 100%);
+    --card-bg: rgba(30, 136, 229, 0.05);
+    --glow-color: rgba(30, 136, 229, 0.5);
+}
+
+body[data-theme="midnight-dark"] .logo,
+body[data-theme="midnight-dark"] .gradient-text {
+    filter: drop-shadow(0 0 20px rgba(30, 136, 229, 0.6));
+}
+
+body[data-theme="midnight-dark"] .cta-button,
+body[data-theme="midnight-dark"] .analyze-button,
+body[data-theme="midnight-dark"] .recommendation-signal.buy {
+    background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+    box-shadow: 0 0 30px rgba(30, 136, 229, 0.5);
+}
+
+body[data-theme="midnight-dark"] .stat-icon,
+body[data-theme="midnight-dark"] .indicator-fill,
+body[data-theme="midnight-dark"] .feature-badge:hover {
+    background: var(--primary-color);
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+/* ===================================
+   Dynamic Theme Animations
+   =================================== */
+
+body {
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+.logo,
+.gradient-text,
+.cta-button,
+.analyze-button,
+.stat-icon,
+.indicator-fill,
+.recommendation-signal {
+    transition: all 0.5s ease;
+}
+
+/* Theme Change Animation */
+@keyframes themeChange {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.theme-changing {
+    animation: themeChange 0.5s ease;
+}
+
+/* Particle Effect for Theme Change */
+.theme-particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: particleFloat 2s ease-out forwards;
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(0);
+    }
+}
+
+/* Responsive Theme Selector */
+@media (max-width: 768px) {
+    .theme-toggle-btn {
+        top: auto;
+        bottom: 90px;
+        right: 20px;
+    }
+
+    .theme-selector {
+        top: auto;
+        bottom: 150px;
+        right: 20px;
+        left: 20px;
+        width: calc(100% - 40px);
+    }
+
+    .theme-options {
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-height: 40vh;
+        overflow-y: auto;
+    }
+
+    .theme-option {
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+}

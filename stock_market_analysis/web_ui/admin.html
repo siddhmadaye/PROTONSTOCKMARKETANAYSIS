@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTON - Admin Alpha Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin_new.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="admin-body">
+    <div class="admin-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <img src="assets/logo_transparent.png" alt="Proton Logo" class="admin-nav-logo">
+                <span>ADMIN</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showAdminTab('overview')">
+                    <i class="fas fa-th-large"></i> Overview
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminTab('activity')">
+                    <i class="fas fa-history"></i> Activity Logs
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminTab('inventory')">
+                    <i class="fas fa-boxes"></i> Stock Inventory
+                </a>
+                <a href="#" class="nav-item" onclick="showAdminTab('settings')">
+                    <i class="fas fa-cog"></i> System Settings
+                </a>
+                <div class="nav-separator"></div>
+                <a href="index.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i> Exit to Site
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search system resources...">
+                </div>
+                <div class="header-actions">
+                    <div class="system-status">
+                        <span class="status-dot online"></span>
+                        Server: Optimal
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Admin+Pro&background=6366f1&color=fff" alt="Admin"
+                        class="admin-avatar">
+                </div>
+            </header>
+
+            <!-- Dashboard Content tabs -->
+            <div id="overview" class="admin-tab active">
+                <div class="stats-grid-admin">
+                    <div class="stat-card">
+                        <div class="stat-icon users"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Users</span>
+                            <h2 class="stat-value">1,284</h2>
+                            <span class="stat-trend pos">+12% this week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon hits"><i class="fas fa-bolt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">API Requests</span>
+                            <h2 class="stat-value">45.2K</h2>
+                            <span class="stat-trend pos">99.9% Success</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon latency"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Avg. Latency</span>
+                            <h2 class="stat-value">124ms</h2>
+                            <span class="stat-trend neut">Stable</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-grid-layout">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-chart-line"></i> Traffic Source</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-image fa-3x"></i>
+                            <p>Analytics Visualization Engine Loading...</p>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Recent Security Events</h3>
+                        <div class="event-list">
+                            <div class="event-item">
+                                <i class="fas fa-shield-alt text-primary"></i>
+                                <span>SSL Certificate renewed manually.</span>
+                                <small>2 hours ago</small>
+                            </div>
+                            <div class="event-item">
+                                <i class="fas fa-user-shield text-warning"></i>
+                                <span>Failed login attempt from IP 192.168.1.1</span>
+                                <small>4 hours ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="activity" class="admin-tab">
+                <div class="admin-card">
+                    <div class="card-header-flex">
+                        <h3>User Activity Intelligence</h3>
+                        <button class="action-btn secondary" onclick="refreshActivityLogs()">
+                            <i class="fas fa-sync-alt"></i> Force Refresh
+                        </button>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User / Email</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityLogsBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inventory" class="admin-tab">
+                <div class="admin-card">
+                    <h3>Manage Global Stock Inventory</h3>
+                    <p class="section-desc">Add or remove tickers that appear in the 'Quick Picks' section of the public
+                        site.</p>
+                    <div class="admin-form-inline">
+                        <input type="text" id="newStockSymbol" placeholder="Enter Symbol (e.g. MSFT)">
+                        <button class="action-btn" onclick="addQuickPick()"><i class="fas fa-plus"></i> Add to
+                            System</button>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Market</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quickPickTableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings" class="admin-tab">
+                <div class="settings-layout">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-server"></i> API Configuration</h3>
+                        <div class="settings-group">
+                            <label>Default Market Provider</label>
+                            <select class="form-input">
+                                <option>Yahoo Finance (Default)</option>
+                                <option>Alpha Vantage</option>
+                                <option>Polygon.io</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label>Cache Duration (Minutes)</label>
+                            <input type="number" class="form-input" value="5">
+                        </div>
+                        <button class="action-btn">Save API Settings</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-user-lock"></i> Security Policy</h3>
+                        <div class="toggle-group">
+                            <span>Enable 2FA for Admins</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-group">
+                            <span>Log All API Queries</span>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-group">
+                            <span>Maintenance Mode</span>
+                            <label class="switch">
+                                <input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenance()">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-palette"></i> Public UI Controls</h3>
+                        <div class="settings-group">
+                            <label>Global Theme Accent</label>
+                            <input type="color" class="form-input color-picker" value="#6366f1">
+                        </div>
+                        <div class="settings-group">
+                            <label>Hero Text Headline</label>
+                            <input type="text" class="form-input" placeholder="PROTON Stock Analysis...">
+                        </div>
+                        <button class="action-btn">Push Updates to Live Site</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Tab Management
+        function showAdminTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Deactivate all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show target tab
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+
+            // Mark nav item active
+            const activeNav = document.querySelector(`[onclick="showAdminTab('${tabId}')"]`);
+            if (activeNav) activeNav.classList.add('active');
+
+            // Refresh dynamic data
+            if (tabId === 'activity') refreshActivityLogs();
+            if (tabId === 'inventory') renderAdminTable();
+        }
+
+        function toggleMaintenance() {
+            const isEnabled = document.getElementById('maintenanceToggle').checked;
+            alert(isEnabled ? "🚨 Maintenance Mode: ON" : "✅ Maintenance Mode: OFF");
+        }
+
+        // Final Sync after script.js loads
+        window.onload = () => {
+            console.log("Admin Suite Linked. Syncing data...");
+            renderAdminTable();
+            refreshActivityLogs();
+        };
+    </script>
+</body>
+
+</html>

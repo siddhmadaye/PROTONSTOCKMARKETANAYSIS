@@ -1,0 +1,513 @@
+/* ===================================
+   PROTON - BROWN & WHITE ELEGANT THEME
+   Luxury Brown, Cream, White Palette
+   =================================== */
+
+:root {
+    /* Brown & White Luxury Palette */
+    --brown-dark: #3E2723;
+    --brown-medium: #5D4037;
+    --brown-light: #8D6E63;
+    --brown-lighter: #A1887F;
+    --cream: #EFEBE9;
+    --cream-light: #F5F5F5;
+    --white: #FFFFFF;
+    --off-white: #FAFAFA;
+    --beige: #D7CCC8;
+    --tan: #BCAAA4;
+
+    /* Coffee & Chocolate Tones */
+    --coffee: #4E342E;
+    --mocha: #6D4C41;
+    --chocolate: #795548;
+    --caramel: #A1887F;
+    --latte: #D7CCC8;
+    --espresso: #3E2723;
+
+    /* Elegant Gradients */
+    --gradient-brown: linear-gradient(135deg, #3E2723 0%, #5D4037 50%, #8D6E63 100%);
+    --gradient-cream: linear-gradient(135deg, #EFEBE9 0%, #F5F5F5 50%, #FFFFFF 100%);
+    --gradient-coffee: linear-gradient(135deg, #4E342E 0%, #6D4C41 50%, #795548 100%);
+    --gradient-elegant: linear-gradient(135deg, #3E2723 0%, #8D6E63 50%, #EFEBE9 100%);
+    --gradient-luxury-brown: linear-gradient(135deg, #5D4037 0%, #A1887F 50%, #D7CCC8 100%);
+    --gradient-warm: linear-gradient(135deg, #795548 0%, #BCAAA4 50%, #EFEBE9 100%);
+
+    /* Metallic Brown Sheens */
+    --sheen-bronze: linear-gradient(135deg,
+            #CD7F32 0%, #B87333 25%, #CD7F32 50%, #A0522D 75%, #CD7F32 100%);
+    --sheen-copper: linear-gradient(135deg,
+            #B87333 0%, #DA8A67 25%, #B87333 50%, #A0522D 75%, #B87333 100%);
+    --sheen-brown: linear-gradient(135deg,
+            #8D6E63 0%, #A1887F 25%, #8D6E63 50%, #6D4C41 75%, #8D6E63 100%);
+
+    /* Elegant Glows */
+    --glow-bronze: 0 0 30px rgba(205, 127, 50, 0.6), 0 0 60px rgba(205, 127, 50, 0.3);
+    --glow-copper: 0 0 30px rgba(184, 115, 51, 0.6), 0 0 60px rgba(184, 115, 51, 0.3);
+    --glow-brown: 0 0 30px rgba(141, 110, 99, 0.6), 0 0 60px rgba(141, 110, 99, 0.3);
+    --glow-cream: 0 0 30px rgba(239, 235, 233, 0.8), 0 0 60px rgba(239, 235, 233, 0.4);
+
+    /* Background Colors */
+    --bg-primary: #FAFAFA;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #F5F5F5;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    --bg-brown: rgba(62, 39, 35, 0.05);
+
+    /* Text Colors */
+    --text-primary: #3E2723;
+    --text-secondary: #5D4037;
+    --text-tertiary: #8D6E63;
+    --text-light: #A1887F;
+
+    /* Border Colors */
+    --border-color: rgba(141, 110, 99, 0.2);
+    --border-brown: rgba(62, 39, 35, 0.3);
+    --border-cream: rgba(239, 235, 233, 0.5);
+
+    /* Shadows - Warm Tones */
+    --shadow-sm: 0 2px 8px rgba(62, 39, 35, 0.08);
+    --shadow: 0 8px 16px rgba(62, 39, 35, 0.12);
+    --shadow-md: 0 12px 24px rgba(62, 39, 35, 0.15);
+    --shadow-lg: 0 20px 40px rgba(62, 39, 35, 0.18);
+    --shadow-xl: 0 30px 60px rgba(62, 39, 35, 0.2);
+}
+
+/* Dark Mode - Brown Theme */
+body.dark-mode {
+    --bg-primary: #3E2723;
+    --bg-secondary: #4E342E;
+    --bg-tertiary: #5D4037;
+    --bg-card: rgba(78, 52, 46, 0.95);
+    --bg-glass: rgba(78, 52, 46, 0.7);
+
+    --text-primary: #EFEBE9;
+    --text-secondary: #D7CCC8;
+    --text-tertiary: #BCAAA4;
+
+    --border-color: rgba(215, 204, 200, 0.2);
+    --border-brown: rgba(215, 204, 200, 0.3);
+}
+
+/* ===================================
+   Body & Background - Brown & White
+   =================================== */
+body {
+    background: linear-gradient(135deg, #FAFAFA 0%, #FFFFFF 50%, #F5F5F5 100%);
+    color: var(--text-primary);
+}
+
+body::before {
+    background:
+        radial-gradient(circle at 20% 50%, rgba(141, 110, 99, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(205, 127, 50, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(239, 235, 233, 0.1) 0%, transparent 50%);
+    animation: brownBackgroundPulse 15s ease-in-out infinite;
+}
+
+@keyframes brownBackgroundPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* ===================================
+   Navbar - Elegant Brown & Cream
+   =================================== */
+.navbar {
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(239, 235, 233, 0.9) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 2px solid rgba(141, 110, 99, 0.2);
+    box-shadow: 0 4px 20px rgba(62, 39, 35, 0.1);
+}
+
+.navbar::before {
+    background: var(--gradient-luxury-brown);
+    animation: brownShimmer 4s ease-in-out infinite;
+}
+
+@keyframes brownShimmer {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: translateX(-100%);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: translateX(100%);
+    }
+}
+
+/* ===================================
+   Logo - Bronze Elegance
+   =================================== */
+.logo {
+    filter: drop-shadow(0 0 10px rgba(205, 127, 50, 0.5));
+    animation: bronzeShimmer 3s ease-in-out infinite;
+}
+
+@keyframes bronzeShimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+        filter: drop-shadow(0 0 15px rgba(205, 127, 50, 0.5));
+    }
+
+    50% {
+        background-position: 100% 50%;
+        filter: drop-shadow(0 0 25px rgba(205, 127, 50, 0.8));
+    }
+}
+
+/* ===================================
+   Buttons - Brown Elegance
+   =================================== */
+.cta-button,
+.analyze-button {
+    background: var(--gradient-brown);
+    box-shadow: var(--glow-bronze);
+    border: 2px solid rgba(141, 110, 99, 0.5);
+    color: white;
+}
+
+.cta-button::after,
+.analyze-button::after {
+    background: var(--sheen-bronze);
+    opacity: 0.4;
+}
+
+.cta-button:hover,
+.analyze-button:hover {
+    background: var(--gradient-coffee);
+    box-shadow: var(--glow-copper), var(--shadow-xl);
+    border-color: #CD7F32;
+}
+
+.quick-pick-btn:hover {
+    background: var(--gradient-brown);
+    color: white;
+    border-color: #8D6E63;
+    box-shadow: var(--glow-brown);
+}
+
+/* ===================================
+   Cards - Cream & White Glass
+   =================================== */
+.glass-card,
+.stat-card,
+.chart-card,
+.indicator-card,
+.prediction-card,
+.form-card {
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(239, 235, 233, 0.9) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(141, 110, 99, 0.2);
+    box-shadow:
+        var(--shadow-md),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-card:hover,
+.stat-card:hover,
+.chart-card:hover,
+.indicator-card:hover {
+    border-color: rgba(205, 127, 50, 0.4);
+    box-shadow:
+        var(--glow-bronze),
+        var(--shadow-lg);
+}
+
+/* ===================================
+   Stat Icons - Metallic Brown
+   =================================== */
+.stat-icon.blue {
+    background: linear-gradient(135deg, #5D4037 0%, #8D6E63 100%);
+    box-shadow: var(--glow-brown);
+}
+
+.stat-icon.red {
+    background: linear-gradient(135deg, #6D4C41 0%, #A1887F 100%);
+    box-shadow: var(--glow-copper);
+}
+
+.stat-icon.green {
+    background: linear-gradient(135deg, #795548 0%, #BCAAA4 100%);
+    box-shadow: var(--glow-bronze);
+}
+
+.stat-icon.purple {
+    background: linear-gradient(135deg, #4E342E 0%, #8D6E63 100%);
+    box-shadow: var(--glow-brown);
+}
+
+/* ===================================
+   Indicators - Bronze Bars
+   =================================== */
+.indicator-fill {
+    background: var(--gradient-brown);
+    box-shadow: inset 0 0 20px rgba(205, 127, 50, 0.3);
+}
+
+.indicator-fill::before {
+    background: var(--sheen-bronze);
+    opacity: 0.6;
+}
+
+.indicator-signal.bullish {
+    background: linear-gradient(135deg, #795548 0%, #A1887F 100%);
+    box-shadow: var(--glow-bronze);
+    border: 1px solid rgba(121, 85, 72, 0.5);
+    color: white;
+}
+
+.indicator-signal.bearish {
+    background: linear-gradient(135deg, #6D4C41 0%, #8D6E63 100%);
+    box-shadow: var(--glow-copper);
+    border: 1px solid rgba(109, 76, 65, 0.5);
+    color: white;
+}
+
+.indicator-signal.neutral {
+    background: linear-gradient(135deg, #BCAAA4 0%, #D7CCC8 100%);
+    box-shadow: var(--glow-cream);
+    border: 1px solid rgba(188, 170, 164, 0.5);
+    color: var(--text-primary);
+}
+
+/* ===================================
+   Recommendation - Bronze Badge
+   =================================== */
+.recommendation-signal.buy {
+    background: var(--gradient-brown);
+    box-shadow: var(--glow-bronze);
+    border: 3px solid #CD7F32;
+    animation: bronzePulse 2s ease-in-out infinite;
+}
+
+.recommendation-signal.sell {
+    background: var(--gradient-coffee);
+    box-shadow: var(--glow-copper);
+    border: 3px solid #B87333;
+}
+
+.recommendation-signal.hold {
+    background: var(--gradient-luxury-brown);
+    box-shadow: var(--glow-brown);
+    border: 3px solid #A1887F;
+}
+
+@keyframes bronzePulse {
+
+    0%,
+    100% {
+        box-shadow: var(--glow-bronze);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 60px rgba(205, 127, 50, 0.8), 0 0 120px rgba(205, 127, 50, 0.4);
+        transform: scale(1.05);
+    }
+}
+
+/* ===================================
+   VS Badge - Elegant Brown
+   =================================== */
+.vs-badge {
+    background: var(--gradient-elegant);
+    border: 4px solid #CD7F32;
+    box-shadow: var(--glow-bronze);
+    animation: elegantRotate 10s linear infinite, elegantPulse 2s ease-in-out infinite;
+}
+
+@keyframes elegantRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes elegantPulse {
+
+    0%,
+    100% {
+        box-shadow: var(--glow-bronze);
+        border-color: #CD7F32;
+    }
+
+    50% {
+        box-shadow: 0 0 60px rgba(205, 127, 50, 0.8);
+        border-color: #B87333;
+    }
+}
+
+/* ===================================
+   Hero Section - Warm Elegance
+   =================================== */
+.hero::before {
+    background: radial-gradient(circle, rgba(141, 110, 99, 0.15) 0%, transparent 70%);
+}
+
+.gradient-text {
+    background: var(--sheen-bronze);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px rgba(205, 127, 50, 0.4));
+}
+
+/* ===================================
+   Feature Badges - Cream & Brown
+   =================================== */
+.feature-badge {
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(239, 235, 233, 0.8) 100%);
+    border: 1px solid rgba(141, 110, 99, 0.3);
+}
+
+.feature-badge::before {
+    background: var(--gradient-luxury-brown);
+}
+
+.feature-badge:hover {
+    box-shadow: var(--glow-bronze);
+    border-color: #CD7F32;
+    color: var(--text-primary);
+}
+
+/* ===================================
+   Stock Info Card - Elegant Brown
+   =================================== */
+.stock-info-card {
+    background: var(--gradient-brown);
+    box-shadow: var(--shadow-xl);
+}
+
+.stock-info-card .meta-label {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.stock-info-card .meta-value {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+/* ===================================
+   Loading Spinner - Bronze
+   =================================== */
+.loading-spinner {
+    border: 6px solid rgba(141, 110, 99, 0.2);
+    border-top-color: #CD7F32;
+    border-right-color: #B87333;
+    border-bottom-color: #A0522D;
+    box-shadow: var(--glow-bronze);
+}
+
+/* ===================================
+   Scrollbar - Brown Theme
+   =================================== */
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-brown);
+    box-shadow: inset 0 0 10px rgba(205, 127, 50, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gradient-coffee);
+}
+
+/* ===================================
+   Selection - Cream Highlight
+   =================================== */
+::selection {
+    background: rgba(205, 127, 50, 0.3);
+    color: var(--text-primary);
+}
+
+/* ===================================
+   Chart Preview - Warm Tones
+   =================================== */
+.chart-preview::before {
+    background: conic-gradient(from 0deg,
+            transparent 0deg,
+            #CD7F32 90deg,
+            #B87333 180deg,
+            #A0522D 270deg,
+            transparent 360deg);
+}
+
+/* ===================================
+   Winner Summary - Bronze Crown
+   =================================== */
+.winner-summary::before {
+    content: '👑';
+    filter: drop-shadow(0 0 30px rgba(205, 127, 50, 0.6));
+}
+
+.winner-item:hover {
+    background: var(--gradient-luxury-brown);
+    box-shadow: var(--glow-bronze);
+    color: white;
+}
+
+/* ===================================
+   Comparison Table - Elegant
+   =================================== */
+.comparison-table thead {
+    background: var(--gradient-brown);
+    box-shadow: 0 4px 20px rgba(62, 39, 35, 0.2);
+}
+
+.comparison-table tbody tr:hover td {
+    background: var(--gradient-luxury-brown);
+    box-shadow: var(--glow-bronze);
+    color: white;
+}
+
+/* ===================================
+   Form Inputs - Clean White
+   =================================== */
+.form-input {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid rgba(141, 110, 99, 0.2);
+    color: var(--text-primary);
+}
+
+.form-input:focus {
+    border-color: #CD7F32;
+    box-shadow: var(--glow-bronze);
+}
+
+/* ===================================
+   Tech Badges - Brown Accent
+   =================================== */
+.tech-badge {
+    background: var(--gradient-brown);
+    color: white;
+}
+
+/* ===================================
+   About Stats - Elegant Numbers
+   =================================== */
+.stat-number {
+    background: var(--sheen-bronze);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
